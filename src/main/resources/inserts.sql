@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 -- 1. Insertion de 3 comptes dans la table Account
 INSERT INTO account (id, account_type)
@@ -13,3 +14,21 @@ VALUES
     ('TXN-101', '2026-08-20 10:15:00+00', 'IN', 500.00, 'Initial deposit', 'ACC-001'),
     ('TXN-102', '2026-08-20 11:30:00+00', 'IN', 50.25, 'ATM Withdrawal', 'ACC-001'),
     ('TXN-103', '2026-08-20 14:00:00+00', 'In', 1200.00, 'Vendor Payment', 'ACC-002');
+=======
+-- Création de la table Account
+CREATE TABLE account (
+                         id VARCHAR(255) PRIMARY KEY,
+                         account_type VARCHAR(50) NOT NULL
+);
+
+-- Création de la table Transaction
+CREATE TABLE transaction (
+                             id VARCHAR(255) PRIMARY KEY,
+                             created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+                             transaction_type VARCHAR(50) NOT NULL,
+                             amount DECIMAL(15, 2) NOT NULL,
+                             reason TEXT,
+                             account_id VARCHAR(255) NOT NULL,
+                             CONSTRAINT fk_transaction_account FOREIGN KEY (account_id) REFERENCES account(id) ON DELETE CASCADE
+);
+>>>>>>> bbfcf39e2027b8771768aa0effa01a72c5bf7c11
